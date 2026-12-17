@@ -1,0 +1,34 @@
+{
+  "name": "starligth",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler dev --local --ip localhost",
+    "build": "tsc --noEmit && vite build",
+    "test": "node scripts/test-world.mjs && node --no-warnings scripts/test-multiplayer.cjs",
+    "check": "npm run test && npm run build && npm run test:worker && wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "publish:worker": "npm run build && npm run deploy",
+    "test:worker": "node scripts/test-worker.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  }
+}
